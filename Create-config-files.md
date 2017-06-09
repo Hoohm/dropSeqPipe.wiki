@@ -3,7 +3,7 @@ Config files
 
 In order to run the pipeline you will need to write two yaml config files.
 
-## The local config file
+## local.yaml
 The first will contain the paths to your executables as well as the Drop-Seq tools folder.
 ```
 TMPDIR: /path/to/temp
@@ -24,3 +24,6 @@ Note: I had some issues because I had not enough space on / so I added a temp fo
 * STAREXEC is the path to the STAR executable
 * FASTQCEXEC is the path to fastqc executable
 * CORES is the number of cores you want to use in the pipeline (snakemake is great at balancing tasks!)
+
+
+## config.yaml
