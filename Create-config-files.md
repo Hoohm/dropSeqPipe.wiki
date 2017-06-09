@@ -18,7 +18,7 @@ Please note the "space" after the semi-colon, is needed for the yaml to work.
 
 * `TMPDIR` is the temp folder on the disk with enough space
 
-Note: I had some issues because I had not enough space on / so I added a temp folder to fix that. If you have the same problem, the `TMPDIR` variable won't make the change for the calls inside the drop-seq-tools. You have to edit all the *.sh files in the drop-seq tools and add it manually there. Tt is explained in the [FAQ](https://github.com/Hoohm/dropSeqPipe/wiki/FAQ).
+Note: I had some issues because I had not enough space on / so I added a temp folder to fix that. If you have the same problem, the `TMPDIR` variable won't make the change for the calls inside the drop-seq-tools. You have to edit all the *.sh files in the drop-seq tools and add it manually there. It is explained in the [FAQ](https://github.com/Hoohm/dropSeqPipe/wiki/FAQ).
 * `PICARD` is the path to the picard.jar
 * `DROPSEQ` is the path to the folder of Drop-Seq tools
 * `STAREXEC` is the path to the STAR executable
