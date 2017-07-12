@@ -27,12 +27,12 @@ Note: I had some issues because I had not enough space on / so I added a temp fo
 * `FASTQCEXEC` is the path to fastqc executable
 * `CORES` is the number of cores you want to use in the pipeline (snakemake is great at balancing tasks!)
 * `TRIMEXEC` is the path to trimmomatic
-* `ILLUMINACLIP` is the path to the trimmomatic adapters
+* `ILLUMINACLIP` is the path to the trimmomatic adapters (it comes with trimmomatic)
 
 ## 2. config.yaml - Experiment specific configuration file
 The second configuration file contains all parameters specific to a run that you want to process with the pipeline.
 It has to be in the folder containing all your fastq.gz files. Here is an example of a dropSeq experiment config file.
-# Drop Seq example
+# Drop Seq data example
 ```
 Samples:
     sample1:
