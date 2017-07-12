@@ -12,6 +12,8 @@ DROPSEQ: /path/to/Drop-seq_tools-1.12
 STAREXEC: /path/to/STAR/bin/Linux_x86_64/STAR
 FASTQCEXEC: /path/to/fastqc
 CORES: X
+TRIMEXEC: /home/patrick/programs/trimmomatic/trimmomatic-0.36.jar
+ILLUMINACLIP: /home/patrick/programs/trimmomatic/adapters/TruSeq3-SE.fa
 
 ```
 Please note the "space" after the semi-colon, is needed for the yaml to work.
@@ -24,13 +26,13 @@ Note: I had some issues because I had not enough space on / so I added a temp fo
 * `STAREXEC` is the path to the STAR executable
 * `FASTQCEXEC` is the path to fastqc executable
 * `CORES` is the number of cores you want to use in the pipeline (snakemake is great at balancing tasks!)
-
+* `TRIMEXEC` is the path to trimmomatic
+* `ILLUMINACLIP` is the path to the trimmomatic adapters
 
 ## 2. config.yaml - Experiment specific configuration file
 The second configuration file contains all parameters specific to a run that you want to process with the pipeline.
 It has to be in the folder containing all your fastq.gz files. Here is an example of a dropSeq experiment config file.
-
-IMPORTANT: It has to be called config.yaml
+# Drop Seq example
 ```
 Samples:
     sample1:
@@ -47,7 +49,7 @@ SPECIES:
     - MOUSE
     - HUMAN
 GLOBAL:
-    data_type:SingleCell
+    data_type: SingleCell
     allowed_aligner_mismatch: 10
     Cell_barcode:
         start: 1
@@ -96,3 +98,18 @@ Note: The name of the species is relevant in the mixed experiment, it has to mat
 * `start` and `end` are respectively the positions where the BC/UMI starts or ends.
 * `min_quality` allows you to select the quality filtering for bases in your cell barcodes or UMI to discard reads.
 * `num_below_quality` allows you to choose how many bases you are needed to not pass the min_quality. In the example, if any base from the UMI or the BC are bellow 10, the read is discarded.
+
+# Bulk data example
+```
+Samples:
+    - Sample1
+    - Sample2
+GTF: /path/to/annotation.gtf
+GENOMEREF: /path/to/reference.fa
+REFFLAT: /path/to/reference.refFlat
+METAREF: /path/to/STAR_INDEX
+RRNAINTERVALS: /path/to/reference.rRNA.intervals
+GLOBAL:
+    data_type: bulk
+    allowed_aligner_mismatch: 10
+```
