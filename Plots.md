@@ -55,4 +55,5 @@ This plot allows you to adjust your filter of minimum quality and number of allo
 ## 9. Cell barcode base ditribution
 
 On the x axis are the positions in the cell barcode. 
-On the y axis the height of the letters represent the percentage per position
+On the y axis the height of the letters represent the percentage per position.  
+This could help if you have a bias in base distribution in your barcodes that might be caused by a bad bead batch.
