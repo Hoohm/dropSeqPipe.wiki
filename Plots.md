@@ -41,4 +41,6 @@ This plot shows you the distribution of the polyA trimming step.
 On the x axis are top barcodes based on your `expected_cells` values.  
 Top plot: On the y axis are the number of bases classified by region of mapping.  
 Bottom plot: On the y axis are the percentage of bases classified by region of mapping.
-
+This plot gives a lot of different informations. The top plot allows you to quickly compare cells between them in terms of how much has been mapped. This can sometimes help identify outliers or bad runs.  
+The bottom plot allows you to find cells that have an "abnormal" mapped base distribution compared to other cells.  
+NOTE: The next version will allow for automatic outlier detection based on this data.
