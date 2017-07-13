@@ -44,3 +44,15 @@ Bottom plot: On the y axis are the percentage of bases classified by region of m
 This plot gives a lot of different informations. The top plot allows you to quickly compare cells between them in terms of how much has been mapped. This can sometimes help identify outliers or bad runs.  
 The bottom plot allows you to find cells that have an "abnormal" mapped base distribution compared to other cells.  
 NOTE: The next version will allow for automatic outlier detection based on this data.
+
+## 8. Barcode trimming
+
+On the x axis are the samples.  
+TOP: On the y axis are the number of reads discarded.  
+BOTTOM: On the y axis are the percentage of reads discarded.  
+This plot allows you to adjust your filter of minimum quality and number of allowed minimum quality for the filtering process of the UMIs.
+
+## 9. Cell barcode base ditribution
+
+On the x axis are the positions in the cell barcode. 
+On the y axis the height of the letters represent the percentage per position
