@@ -18,7 +18,7 @@ In each of those files, the last line should be something like:
 `java -Xmx${xmx} -Djava.io.tmpdir=/path/to/temp/folder/ -jar $jar_deploy_dir/dropseq.jar $progname $*`
 
 You can also use this simple bash script to do it:  
-Replace /path/to/temp/folder/ with your temp path
+Replace `/path/to/temp/folder/` with your temp path
 ```
 for f in  BAMTagHistogram SingleCellRnaSeqMetricsCollector DetectBeadSynthesisErrors TagReadWithGeneExon PolyATrimmer TrimStartingSequence FilterBAM TagBamWithReadSequenceExtended
 do
