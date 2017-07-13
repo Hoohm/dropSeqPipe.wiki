@@ -13,22 +13,21 @@ These are some basic statistics about your STAR run.
 
 ## 3. Knee plot (per sample)
 ![STAR log stats](https://github.com/Hoohm/dropSeqPipe/blob/master/dropSeqPipe/images/sample1_knee_plot.png)
-On the x axis is the cumulative fraction of reads per STAMPS (captured cell).
-On the y axis is the ordered STAMPS (based on total reads).
+On the x axis is the cumulative fraction of reads per STAMPS (captured cell).  
+On the y axis is the ordered STAMPS (based on total reads).  
 This allows you to determine how many cells you actually have captured. You can typically cut at the bend.
 The cutting is based on `fraction` parameter in the `config.yaml` file.
 
 ## 4. Barcode quality trim (per sample)
 
-On the x axis are the number of failed bases in the cell barcodes.
-On the y axis are the number of cell barcodes.
+On the x axis are the number of failed bases in the cell barcodes.  
+On the y axis are the number of cell barcodes.  
 This plot allows you to adjust your filter of minimum quality and number of allowed minimum quality for the filtering process of the cell barcodes.
 
 ## 5. UMI quality trim (per sample)
 
 On the x axis are the number of failed bases in the UMI barcode.  
 On the y axis are the number of UMI barcodes.
-
 This plot allows you to adjust your filter of minimum quality and number of allowed minimum quality for the filtering process of the UMIs.
 
 ## 6. PolyA trimming (per sample)
