@@ -1,4 +1,6 @@
 * [HOME](https://github.com/Hoohm/dropSeqPipe/wiki)  
-* [Config files](https://github.com/Hoohm/dropSeqPipe/wiki/Create-config-files)  
+* # STEP 1 [Config files](https://github.com/Hoohm/dropSeqPipe/wiki/Create-config-files)
+* # STEP 2 [Generate references](https://github.com/Hoohm/dropSeqPipe/wiki/Reference-Files)
+* # STEP 3 [Running the pipeline]()
 * [Plots](https://github.com/Hoohm/dropSeqPipe/wiki/Plots)  
 * [FAQ](https://github.com/Hoohm/dropSeqPipe/wiki/FAQ)  
