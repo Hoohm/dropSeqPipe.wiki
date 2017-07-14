@@ -12,8 +12,8 @@ DROPSEQ: /path/to/Drop-seq_tools-1.12
 STAREXEC: /path/to/STAR/bin/Linux_x86_64/STAR
 FASTQCEXEC: /path/to/fastqc
 CORES: X
-TRIMEXEC: /home/patrick/programs/trimmomatic/trimmomatic-0.36.jar
-ILLUMINACLIP: /home/patrick/programs/trimmomatic/adapters/TruSeq3-SE.fa
+TRIMEXEC: /path/to/trimmomatic.jar
+ILLUMINACLIP: /path/to/adapters.fa
 
 ```
 Please note the "space" after the semi-colon, is needed for the yaml to work.
@@ -26,6 +26,8 @@ Note: I had some issues because I had not enough space on / so I added a temp fo
 * `STAREXEC` is the path to the STAR executable
 * `FASTQCEXEC` is the path to fastqc executable
 * `CORES` is the number of cores you want to use in the pipeline (snakemake is great at balancing tasks!)
+
+The last two parameters are only needed for bulk data.
 * `TRIMEXEC` is the path to trimmomatic
 * `ILLUMINACLIP` is the path to the trimmomatic adapters (it comes with trimmomatic)
 
