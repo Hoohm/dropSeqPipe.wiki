@@ -1,8 +1,6 @@
-Welcome to the dropSeqPipe wiki!
+Welcome
+----------------------------
 
-Before running the pipeline you have to [create two config files](https://github.com/Hoohm/dropSeqPipe/wiki/Create-config-files)
+You will find here all the information you need to run the pipeline.
 
-When `pre-process` and `generate-plots` have been run, you can refer to this [page](https://github.com/Hoohm/dropSeqPipe/wiki/Plots) for information about the produced plots.
-
-
-We got a [FAQ!](https://github.com/Hoohm/dropSeqPipe/wiki/FAQ)
+If you still having question after having read all the wiki, we got a [FAQ!](https://github.com/Hoohm/dropSeqPipe/wiki/FAQ)
