@@ -47,11 +47,11 @@ GENOMEREF: /path/to/reference.fa
 REFFLAT: /path/to/reference.refFlat
 METAREF: /path/to/STAR_INDEX
 RRNAINTERVALS: /path/to/reference.rRNA.intervals
-5PrimeSmartAdapter: CACACTCTTTCCCTACACGACGC
 SPECIES:
     - MOUSE
     - HUMAN
 GLOBAL:
+    5PrimeSmartAdapter: CACACTCTTTCCCTACACGACGC
     data_type: SingleCell
     allowed_aligner_mismatch: 10
     Cell_barcode:
