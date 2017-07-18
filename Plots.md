@@ -60,7 +60,7 @@ BOTTOM: On the y axis are the percentage of reads discarded.
 This plot allows you to adjust your filter of minimum quality and number of allowed minimum quality for the filtering process of the UMIs.
 
 ## 10. Cell barcode base ditribution (per sample)
-
+![Cell Barcode distribution](https://github.com/Hoohm/dropSeqPipe/blob/master/dropSeqPipe/images/ 	sample1_base_freq_plot.png)
 On the x axis are the positions in the cell barcode. 
 On the y axis the height of the letters represent the percentage per position.  
 This could help if you have a bias in base distribution in your barcodes that might be caused by a bad bead batch.
