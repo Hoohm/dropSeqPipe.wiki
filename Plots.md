@@ -39,7 +39,7 @@ This plot shows you the distribution of the polyA trimming step.
 ## 7. SMART adapter trimming of reads (per sample)
 
 On the x axis are the length of the trimmed SMART adapter  
-On the y axis are the number of trimmed SMART adtapter.  
+On the y axis are the number of trimmed SMART adapter.  
 This plot shows you the distribution of the SMART adapter trimming step.
 
 
