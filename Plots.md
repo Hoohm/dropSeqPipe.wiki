@@ -53,7 +53,7 @@ The bottom plot allows you to find cells that have an "abnormal" mapped base dis
 NOTE: The next version will allow for automatic outlier detection based on this data.
 
 ## 9. Cell and UMI dropped Barcodes (across samples)
-![BC quality dropped](https://github.com/Hoohm/dropSeqPipe/blob/master/dropSeqPipe/images/BC_qual.png)
+![BC quality dropped](https://github.com/Hoohm/dropSeqPipe/blob/master/dropSeqPipe/images/BCDrop.png)
 On the x axis are the samples.  
 TOP: On the y axis are the number of reads discarded.  
 BOTTOM: On the y axis are the percentage of reads discarded.  
