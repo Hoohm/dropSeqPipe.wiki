@@ -37,7 +37,7 @@ On the y axis are the number of trimmed polyA.
 This plot shows you the distribution of the polyA trimming step.
 
 ## 7. SMART adapter trimming of reads (per sample)
-![SMART adapter trimming](https://github.com/Hoohm/dropSeqPipe/blob/master/dropSeqPipe/images/Sample4_start_trimmed.png)
+![SMART adapter trimming](https://github.com/Hoohm/dropSeqPipe/blob/master/dropSeqPipe/images/Sample4_SMART_trimmed.png)
 On the x axis are the length of the trimmed SMART adapter  
 On the y axis are the number of trimmed SMART adapter.  
 This plot shows you the distribution of the SMART adapter trimming step.
