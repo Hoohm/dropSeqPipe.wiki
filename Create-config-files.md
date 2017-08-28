@@ -54,6 +54,7 @@ GLOBAL:
     5PrimeSmartAdapter: CACACTCTTTCCCTACACGACGC
     data_type: SingleCell
     allowed_aligner_mismatch: 10
+    min_count_per_umi: 1
     Cell_barcode:
         start: 1
         end: 12
@@ -98,6 +99,7 @@ or
 Note: The name of the species is relevant in the mixed experiment, it has to match the name used in the mixed reference.
 * `GLOBAL` is a sub category applied to all samples listed above to tweak three values.
 * `allowed_mismatch` is the number of mismatches you want to allow when aligning. Bellow that it is discarded as non mapped.
+* `min_count_per_umi` is the minimum UMI/Gene pair needed to be counted as one.
 * `Cell_barcode` and UMI are the options for the barcodes and UMIs. the example above contains the typical positions for a dropseq experiment.
 * `start` and `end` are respectively the positions where the BC/UMI starts or ends.
 * `min_quality` allows you to select the quality filtering for bases in your cell barcodes or UMI to discard reads.
