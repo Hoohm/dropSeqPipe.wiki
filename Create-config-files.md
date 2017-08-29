@@ -47,6 +47,7 @@ GENOMEREF: /path/to/reference.fa
 REFFLAT: /path/to/reference.refFlat
 METAREF: /path/to/STAR_INDEX
 RRNAINTERVALS: /path/to/reference.rRNA.intervals
+GTF: /path/to/annotations.gtf
 SPECIES:
     - MOUSE
     - HUMAN
