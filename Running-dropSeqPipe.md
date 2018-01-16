@@ -1,47 +1,94 @@
-Running
-----------------------------
-Once everything is in place, you can run the pipeline using the following command:
+Data
+----------------
+The raw data from the sequencer should be stored in the data folder like this:
+```
+data/sample1_R1.fastq.gz
+data/sample1_R2.fastq.gz
+data/sample2_R1.fastq.gz
+data/sample2_R2.fastq.gz
+```
 
-`dropSeqPipe -f /path/to/your/samples/ -c /path/to/local/config/file.yaml -m mode`
+Running the pipeline
+----------------------------
+Once everything is in place, you can run the pipeline using the normal snakemake commands.
+I highly recommend to take a [look at the options](http://snakemake.readthedocs.io/en/latest/) that are available since I won't cover everything here.
+
+*Note: In DropSeq or ScrbSeq you expect a paired sequencing. R1 will hold the information of your barcode and UMI, R2 will hold the 3' end of the captured mRNA.*
+
 
 Modes
 ------------------------------
-There are five different modes in order:
+You have two main usage of the pipeline.
 
-* `fastqc`: Creates fastqc reports of your data.    
-* `pre-process`: Go from sample_R1.fastq.gz to the final.bam file containing the aligned sorted data.  
-*Note: The reason why pre-processing is in three different snakefiles is because of the way STAR handles the loading of the reference genome. The main idea is to load the reference once, process all the samples and then unload the reference.*  
-* `generate-plots`: Generate all the plots based on pre-processing and alignement. Depends on `pre-process`. This is an important step in filtering STAMPS based on the knee plot. Adjust the fraction value until you are happy about the number of cells you get.  
-* `species-plot`: Poduces the species plot. Depends on `pre-process` and `generate-plots` Won't run if you have only one species. (specific for mixing experiments)  
-* `extract-expression`: Extract the expression data. Depends on `pre-process` and `generate-plots` (`species-plot` for mixing experiments)
+You can either just run `snakemake` in the root folder containing your experiment and it will run everything without stopping.
 
-If you don't need to change the fraction values in the config files for the knee plot, you can also simply run multiple modes at a time. ie:
+You can also run each step separately. The main advantage of the second way is that you are able to fine tune your parameters based on the results of fastqc, filtering, mapping quality, etc...
+I would suggest using the second approach when you work on a new protocol and the first one when you are confident of your parameters.
 
-Multiple modes at once
+There are seven different modes available:
+
+### Single species:
+* `meta`: Generates all the subsequent references files and STAR index needed to run the pipeline. You can run this alone if you just want to create the meta-data file before running a new set of data.
+* `qc`: Creates fastqc reports of your data.    
+* `filter`: Go from sample_R1.fastq.gz to sample_filtered.fastq.gz ready to be mapped to the genome.  This step filters out your data for low quality reads and trims adapter you provided in the FILTER section.
+* `map`: Go from sample_filtered.fastq.gz to the sample_final.bam read to extract the expression data. This maps the data to the genom.
+* `extract`: Extract the expression data. You'll get a umi and a count expression matrix from your whole experiment.
+
+### Mixed species
+The next two step are only necessary for mixed experiment. Note that you can't just run `snakemake` for a mixed experiment but you have to run `snakemake extract-species` instead.
+* `split-species`: Poduces the species plot and the species specific barcode list for extract-species.
+* `extract-species`: Extract the expression data. You'll get a umi and a count expression matrix from your whole experiment/specie in the summary folder.
+
+
+Barcode whitelist
 ---------------------
-`dropSeqPipe -f /path/to/your/samples/ -c /path/to/local/config/file.yaml -m fastqc pre-process generate-plots extract-expression`
+In protocols such as SCRBseq, you know the expected barcodes sequences. This pipeline also does allow the use of known barcodes instread of N expected cells.
+In order to use this functionnality you just need to add a `barcodes.csv` file at the root of the experiment folder and run the pipeline as usual.
 
-Results
------------------------
-This is the folder structure you get in the end:
-```
-/path/to/your/samples/
-| -- plots/
-| -- summary/
-| -- logs/
-| -- multiqc_data
-| multiqc_report.html
-| config.yaml
-| *** Intermediary files of your samples***
-```
-* summary contains the fastqc summary, STAR alignement summary, barcodes selected per sample per species, final expression matrix.
-* logs contains all the logs from the different programs that have run.
-* plots contains all the plots produced by the pipeline.
 
 Further options
 ---------------------
-There are two more options you can use with the pipeline.
-### `notemp`
-This option allows you to keep all temporary files. It can be useful if you want to get some information between steps of the pipeline or make your own statistics on a specific file, just add `--notemp` to the command.
-### `rerun`
-If you want to rerun the experiment but haven't deleted the files produced by a precedent run of the pipeline, it won't produce run. To force it to rerun without deleting all files, you can add `--rerun` to the command.
+* `--cores X` Use this argument to use X amunt of coreas available.
+* `--notemp` Use this to not delete all the temporary files. Without this option, only files between steps are kept. Use this option if you are troobleshooting the pipeline or you want to analyze in between files yourself.
+
+Folder Structure
+-----------------------
+This is the folder structure you get in the end:
+```
+/path/to/your/experiment/
+| -- data/
+| -- envs/
+| -- images/
+| -- logs/
+| -- plots/
+| -- reports/
+| -- rules/
+| -- scripts/
+| -- summary/
+| CHANGELOG.md
+| LICENSE.txt
+| README.md
+| Snakefile
+| environment.yaml
+| samples.csv
+| config.yaml
+| barcodes.csv
+```
+
+* `data/` Contains all your samples as well as the intermediary files
+* `envs/` Contains envs for rule specific (to be completed in the future)
+* `images/` Contains images for the wiki
+* `logs/` Contains all the logfiles generated by the pipeline
+* `plots/` Contains all the plots generated by the pipeline
+* `reports/` Contains all the reports generated by the pipeline
+* `rules/` Contains all the rules necessary to the pipeline
+* `scripts/` Contains all the scripts necessary to the pipeline
+* `summary/` Contains all the files you might use for downstream analysis (contains barcodes selected per sample per species, final umi/counts expression matrix)
+* `CHANGELOG.md` Changelogs
+* `LICENSE.txt` Licence
+* `README.md` Readme
+* `Snakefile` Main snakemake file tha runs the subrules
+* `environment.yaml` File needed to install the nexessary packages to run the pipeline via miniconda
+* `samples.csv` File containing sample details
+* `config.yaml` File containing pipeline parameters as well as system parameters
+

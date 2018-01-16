@@ -1,17 +1,16 @@
 Reference files generation
 -----------------
 Before running the pipeline you will need to download a reference genome as well as the GTF annotation.
-dropSeqPipe is based on multiple files derived from those two files. In order to generate them in an automated way, the package provides the `generate_meta` mode.
+dropSeqPipe is based on multiple files derived from those two files. Those will be automatically generated when you run the pipeline.
 All you need to do is put the reference genome as well as the GTF file in a folder like this(extentions are crucial. it won't run otherwise):
 
 ```
-genome.fa
+genome.fasta
 annotation.gtf
 ```
-and run the following command:
+and run the pipeline:
 
-```dropSeqPip -f /path/to/your/reference/folder/ -c /path/to/local/config/file.yaml -m generate_meta```
-giving you the following files/folders:
+Once the pipeline has run completely, the folder will look like this:
 
 ```
 genome.fa
@@ -24,6 +23,10 @@ genome.exons.intervals
 genome.genes.intervals
 genome.intergenic.intervals
 genome.rRNA.intervals
-STAR_INDEX/
+STAR_INDEX/SA_read_length/
 ```
-Once config files and references files have been generated, you can run the pipeline on your data.
+
+Note: The STAR index will be built based on the read length of your mRNA read (Read2).
+If you have different lengths, it will produce multiple indexes.
+
+Finally, you can now [run the pipeline](https://github.com/Hoohm/dropSeqPipe/wiki/Running-dropSeqPipe)
