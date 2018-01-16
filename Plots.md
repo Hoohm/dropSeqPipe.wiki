@@ -3,7 +3,7 @@ Here is a list of plots that you will get from the pipeline.
 Both bulk and single cell data will get the first two plots. The rest is specific to single cell data.
 
 ## 1. Fastqc report (across samples)
-![Fastqc summary](https://github.com/Hoohm/dropSeqPipe/wiki/files/fastqc.html)
+[Fastqc summary](https://github.com/Hoohm/dropSeqPipe/wiki/files/fastqc.html)
 
 This is a multiqc fastqc report.
 
@@ -12,7 +12,7 @@ This is a multiqc fastqc report.
 These are some basic statistics about your STAR run.
 
 ## 3. Knee plot (per sample)
-![Knee plot](https://github.com/Hoohm/dropSeqPipe/blob/master/dropSeqPipe/images/Sample4_knee_plot.png)
+![Knee plot](https://github.com/Hoohm/dropSeqPipe/blob/master/dropSeqPipe/wiki/images/Sample4_knee_plot.png)
 On the x axis is the cumulative fraction of reads per STAMPS (captured cell).  
 On the y axis is the ordered STAMPS (based on total reads).
 This allows you to determine how mouch of the reads you actually captured with the number of cells you expected.
