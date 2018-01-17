@@ -3,7 +3,7 @@ Here is a list of plots that you will get from the pipeline.
 Both bulk and single cell data will get the first two plots. The rest is specific to single cell data.
 
 ## 1. Fastqc report (across samples)
-[Fastqc summary](https://github.com/Hoohm/dropSeqPipe/wiki/files/fastqc.html)
+![Fastqc summary](files/fastqc.html)
 
 This is a multiqc fastqc report.
 
