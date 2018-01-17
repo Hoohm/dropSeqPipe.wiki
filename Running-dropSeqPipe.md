@@ -7,25 +7,38 @@ data/sample1_R2.fastq.gz
 data/sample2_R1.fastq.gz
 data/sample2_R2.fastq.gz
 ```
+*Note: In DropSeq or ScrbSeq you expect a paired sequencing. R1 will hold the information of your barcode and UMI, R2 will hold the 3' end of the captured mRNA.*
+
+
+Once everything is in place, you can run the pipeline using the normal snakemake commands.
+
+
+Running the pipeline (TLDR version)
+----------------------------
+
+For a simple single cell you only need to run: `snakemake --cores X`
+This will run the whole pipeline and use the X number of cores you gave to it.
+
 
 Running the pipeline
-----------------------------
-Once everything is in place, you can run the pipeline using the normal snakemake commands.
-I highly recommend to take a [look at the options](http://snakemake.readthedocs.io/en/latest/) that are available since I won't cover everything here.
+---------------------------------
 
-*Note: In DropSeq or ScrbSeq you expect a paired sequencing. R1 will hold the information of your barcode and UMI, R2 will hold the 3' end of the captured mRNA.*
+I highly recommend to take a [look at the options](http://snakemake.readthedocs.io/en/latest/) that are available since I won't cover everything here.
 
 
 Modes
 ------------------------------
-You have two main usage of the pipeline.
+You have two main ways to run the pipeline.
 
 You can either just run `snakemake` in the root folder containing your experiment and it will run everything without stopping.
 
 You can also run each step separately. The main advantage of the second way is that you are able to fine tune your parameters based on the results of fastqc, filtering, mapping quality, etc...
 I would suggest using the second approach when you work on a new protocol and the first one when you are confident of your parameters.
 
-There are seven different modes available:
+There are seven different modes available and to run one specifically you need to call the mode.
+
+Example: To run the `qc` mode: `snakemake --cores 8 qc`
+You can also run multiple modes at the same time if you want: `snakemake --cores 8 qc filter`
 
 ### Single species:
 * `meta`: Generates all the subsequent references files and STAR index needed to run the pipeline. You can run this alone if you just want to create the meta-data file before running a new set of data.
@@ -39,6 +52,7 @@ The next two step are only necessary for mixed experiment. Note that you can't j
 * `split-species`: Poduces the species plot and the species specific barcode list for extract-species.
 * `extract-species`: Extract the expression data. You'll get a umi and a count expression matrix from your whole experiment/specie in the summary folder.
 
+If you want all the plots for mixed experiment, you have to call all the modes:  `snakemake --cores 8 qc filter map split_species extract_species`
 
 Barcode whitelist
 ---------------------
@@ -50,7 +64,7 @@ Further options
 ---------------------
 * `--cores X` Use this argument to use X amunt of coreas available.
 * `--notemp` Use this to not delete all the temporary files. Without this option, only files between steps are kept. Use this option if you are troobleshooting the pipeline or you want to analyze in between files yourself.
-
+* `--dryrun` Use this to check out what is going to run if you run your command. This is nice to check for potential missing files.
 Folder Structure
 -----------------------
 This is the folder structure you get in the end:
