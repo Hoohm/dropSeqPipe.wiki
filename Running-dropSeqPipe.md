@@ -12,9 +12,17 @@ data/sample2_R2.fastq.gz
 
 Once everything is in place, you can run the pipeline using the normal snakemake commands.
 
+Activating the conda env
+---------------------------
+Before running the pipeline we have to activate the environment we created earlier:
+
+`source activate dropSeqPipe`
+
+When you are done you can deactivate the environment with  `source deactivate dropSeqPipe`
 
 Running the pipeline (TLDR version)
 ----------------------------
+
 
 For a simple single cell you only need to run: `snakemake --cores X`
 This will run the whole pipeline and use the X number of cores you gave to it.
