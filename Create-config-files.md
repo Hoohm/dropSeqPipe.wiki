@@ -41,7 +41,7 @@ STAR_PARAMETERS:
     outFilterMatchNmin: 0
 
 ```
-Please note the "space" after the semi-colon, is needed for the yaml to work.
+Please note the "space" after the colon, is needed for the yaml to work.
 
 ## Subsections
 ### [LOCAL]
@@ -104,7 +104,7 @@ sample_name2,500,100
 ```
 
 * `expected_cells` is the amount of cells you expect from your sample.
-* `read_lengths` is the read length of the mRNA (Read2). This is necessary for STAR index generation
+* `read_length` is the read length of the mRNA (Read2). This is necessary for STAR index generation
 
 `Note:` You can add any other column you wish here, it won't affect the pipeline.
 
