@@ -54,7 +54,14 @@ The bottom plot allows you to find cells that have an "abnormal" mapped base dis
 On the x axis are the samples.  
 TOP: On the y axis are the number of reads discarded.  
 BOTTOM: On the y axis are the percentage of reads discarded.  
-This plot allows you to adjust your filter of minimum quality and number of allowed minimum quality for the filtering process of the UMIs.
+This plot allows you to adjust your filter of minimum quality and number of allowed minimum quality for the filtering process of the UMIs. The `Not_dropped` category is going to be mapped in STAR.
+
+## 8. Yield (across samples)
+![BC quality dropped](images/yield.png)
+On the x axis are the samples.  
+TOP: On the y axis are the number of reads attributed to each category.
+BOTTOM: On the y axis are the percentage of attributed to each category.
+This plot gives you an overview of all the reads from your samples and how they are distributed in all the possible categories. The reads that are uniquely mapped ar the ones you will keep at the end for the UMI count matrix.
 
 
 # Mixed experiment

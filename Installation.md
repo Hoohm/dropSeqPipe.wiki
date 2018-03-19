@@ -34,9 +34,24 @@ Copie the `drop-seq-tools-wrapper.sh` file to the folder where you have unzipped
 
 ```
 cd dropSeqPipe
-conda env create --name dropSeqPipe --file environment.yaml
+conda update conda
+conda env create --file environment.yaml
 ```
  
 Next step is config files completion
 
 [Complete the config.yaml](https://github.com/Hoohm/dropSeqPipe/wiki/Create-config-files) with the missing information
+
+### UPDATES: How to update the pipeline
+
+Go to your experiment folder, then clone the git and update the env
+```
+git clone https://github.com/Hoohm/dropSeqPipe.git
+conda env update --file environment.yaml
+```
+
+If you want to update files/plots based on the updates you can use this command:
+```
+snakemake -R `snakemake --list-codes-changes`
+```
+This will update all the files that would be modified by the changes in the code (rules or script). Depending on how much and where the changes have been made, this might rerun the whole pipeline.
