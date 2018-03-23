@@ -60,8 +60,8 @@ You can also run multiple modes at the same time if you want: `snakemake --cores
 
 ### Mixed species
 The next two step are only necessary for mixed experiment. Note that you can't just run `snakemake` for a mixed experiment but you have to run `snakemake extract-species` instead.
-* `split-species`: Poduces the species plot and the species specific barcode list for extract-species.
-* `extract-species`: Extract the expression data. You'll get a umi and a count expression matrix from your whole experiment/specie in the summary folder.
+* `split_species`: Poduces the species plot and the species specific barcode list for extract-species.
+* `extract_species`: Extract the expression data. You'll get a umi and a count expression matrix from your whole experiment/specie in the summary folder.
 
 If you want all the plots for mixed experiment, you have to call all the modes:  `snakemake --cores 8 qc filter map split_species extract_species --use-conda`
 
