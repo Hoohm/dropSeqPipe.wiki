@@ -2,6 +2,16 @@ Context
 -----------------------
 The pipeline is supposed to be cloned for one experiment. It can contain multiple runs (aka batches) as you can easily add new samples when recieving new data and run the same commands. This will simply run the pipeline on the newly added data and recreate reports as well as plots containing all the samples.
 
+Example: You run 2 biological conditions with 2 replicates. This makes up for 4 samples. Assume a simple dropseq protocol with only human cells.
+* 0: You sequence the data and recieve the 8 files (two files per sample) and set up the pipeline
+* 1: You run the pipeline with the command: `snakemake --use-conda --cores N` (N being the number of cores available)
+* 2: You see that there is an issue with the protocol and you modify it
+* 3: You create a new set of libraries and sequence them (same 2x2 design)
+* 4: You add the new files in the data folder and edit the samples.csv to add missing samples.
+* 5: You run the pipeline as you did the first time. `snakemake --use-conda --cores N`
+* 6: This will run the new samples only and recreate the reports as well as the BC_drop and yield plots.
+* 7: It is now easy to compare the impact of your change in the procotol
+
 Data
 ----------------
 The raw data from the sequencer should be stored in the data folder like this:
