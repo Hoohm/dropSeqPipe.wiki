@@ -2,15 +2,16 @@ Reference files generation
 -----------------
 Before running the pipeline you will need to download a reference genome as well as the GTF annotation.
 dropSeqPipe is based on multiple files derived from those two files. Those will be automatically generated when you run the pipeline.
-All you need to do is put the reference genome as well as the GTF file in a folder like this(extentions are crucial. it won't run otherwise):
 
 As an example, we use ensembl reference and annotation [located here](http://www.ensembl.org/info/data/ftp/index.html/). The fasta reference is the DNA and the GTF is the gene sets.
+
+All you need to do is put the reference genome as well as the GTF file in a folder (extentions are crucial. it won't run otherwise):
+
 
 ```
 genome.fasta
 annotation.gtf
 ```
-and run the pipeline:
 
 Once the pipeline has run completely, the folder will look like this:
 
