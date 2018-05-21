@@ -26,14 +26,6 @@ data/sample2_R2.fastq.gz
 
 Once everything is in place, you can run the pipeline using the normal snakemake commands.
 
-Activating the conda env
----------------------------
-Before running the pipeline we have to activate the environment we created earlier:
-
-`source activate dropSeqPipe`
-
-When you are done you can deactivate the environment with  `source deactivate`
-
 Running the pipeline (TLDR version)
 ----------------------------
 
