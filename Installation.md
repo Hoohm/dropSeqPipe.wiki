@@ -45,7 +45,6 @@ Next step is config files completion
 Go to your experiment folder, then clone the git and update the env
 ```
 git clone https://github.com/Hoohm/dropSeqPipe.git
-conda env update --file environment.yaml
 ```
 
 If you want to update files/plots based on the updates you can use this command:
