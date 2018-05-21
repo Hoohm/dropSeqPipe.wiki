@@ -30,12 +30,10 @@ git clone https://github.com/Hoohm/dropSeqPipe.git
 ### Step 4: Copie the drop-seq-tools-wrapper
 Copie the `drop-seq-tools-wrapper.sh` file to the folder where you have unzipped drop-seq-tools
 
-### Step 5: Create an environment based on environment.yaml
+### Step 5: Install snakemake
 
 ```
-cd dropSeqPipe
-conda update conda
-conda env create --file environment.yaml
+conda install -c bioconda snakemake
 ```
  
 Next step is config files completion
