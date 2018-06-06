@@ -33,7 +33,7 @@ Copie the `drop-seq-tools-wrapper.sh` file to the folder where you have unzipped
 ### Step 5: Install snakemake
 
 ```
-conda install -c bioconda snakemake
+conda install  -c bioconda -c conda-forge snakemake
 ```
  
 Next step is config files completion
