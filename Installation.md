@@ -15,25 +15,18 @@ curl https://repo.continuum.io/miniconda/Miniconda3-latest-MacOSX-x86_64.sh -o M
 bash Miniconda3-latest-MacOSX-x86_64.sh
 ```
 
-### Step 2: Download and unzip Drop-seq-tools1.13
 
-[Drop-seq-tools1.13](http://mccarrolllab.com/download/1276/)
+### Step 2: Clone the workflow
 
-
-### Step 3: Clone the workflow
-
-Clone the worflow to the folder where you run your pipelines
+Clone the worflow
 ```
 git clone https://github.com/Hoohm/dropSeqPipe.git
 ```
 
-### Step 4: Copie the drop-seq-tools-wrapper
-Copie the `drop-seq-tools-wrapper.sh` file to the folder where you have unzipped drop-seq-tools
-
-### Step 5: Install snakemake
+### Step 3: Install snakemake
 
 ```
-conda install  -c bioconda -c conda-forge snakemake
+conda install -c bioconda -c conda-forge snakemake
 ```
  
 Next step is config files completion
@@ -42,9 +35,9 @@ Next step is config files completion
 
 ### UPDATES: How to update the pipeline
 
-Go to your experiment folder, then clone the git and update the env
+Go to your experiment folder, then pull.
 ```
-git clone https://github.com/Hoohm/dropSeqPipe.git
+git pull https://github.com/Hoohm/dropSeqPipe.git
 ```
 
 If you want to update files/plots based on the updates you can use this command:

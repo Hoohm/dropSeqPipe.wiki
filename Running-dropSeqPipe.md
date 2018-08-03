@@ -1,25 +1,28 @@
 Context
 -----------------------
-The pipeline is supposed to be cloned for one experiment. It can contain multiple runs (aka batches) as you can easily add new samples when recieving new data and run the same commands. This will simply run the pipeline on the newly added data and recreate reports as well as plots containing all the samples.
+The pipeline is supposed to be cloned once and then run on a folder containing your data as well as the configuration files. The run folder can contain multiple runs (aka batches) as you can easily add new samples when recieving new data and run the same commands. This will simply run the pipeline on the newly added data and recreate reports as well as plots containing all the samples.
 
 Example: You run 2 biological conditions with 2 replicates. This makes up for 4 samples. Assume a simple dropseq protocol with only human cells.
 1. You sequence the data and recieve the 8 files (two files per sample) and set up the pipeline
-2. You run the pipeline with the command: `snakemake --use-conda --cores N` (N being the number of cores available)
+2. You run the pipeline with the command: `snakemake --use-conda --cores N --directory WORKING_DIR` `N` being the number of cores available and `WORKING_DIR` being the folder containing your data.
 3. You see that there is an issue with the protocol and you modify it
 4. You create a new set of libraries and sequence them (same 2x2 design)
-5. You add the new files in the data folder and edit the samples.csv to add missing samples.
-6. You run the pipeline as you did the first time `snakemake --use-conda --cores N`
+5. You add the new files in the data folder of `WORKING_DIR` and edit the samples.csv to add missing samples.
+6. You run the pipeline as you did the first time `snakemake --use-conda --cores N --directory WORKING_DIR`
 7. This will run the new samples only and recreate the reports as well as the BC_drop and yield plots.
 8. It is now easy to compare the impact of your change in the procotol
 
-Data
+Working dir folder preparation
 ----------------
-The raw data from the sequencer should be stored in the data folder like this:
+The raw data from the sequencer should be stored in the `data` folder of `WORKING_DIR` folder like this:
 ```
-data/sample1_R1.fastq.gz
-data/sample1_R2.fastq.gz
-data/sample2_R1.fastq.gz
-data/sample2_R2.fastq.gz
+/path/to/your/WORKING_DIR/
+| -- data/
+| -- -- sample1_R1.fastq.gz
+| -- -- sample1_R2.fastq.gz
+| samples.csv
+| config.yaml
+| barcodes.csv
 ```
 *Note: In DropSeq or ScrbSeq you expect a paired sequencing. R1 will hold the information of your barcode and UMI, R2 will hold the 3' end of the captured mRNA.*
 
@@ -29,7 +32,7 @@ Once everything is in place, you can run the pipeline using the normal snakemake
 Running the pipeline (TLDR version)
 ----------------------------
 
-For a simple single cell run you only need to run: `snakemake --cores X --use-conda`
+For a simple single cell run you only need to run: `snakemake --cores N --use-conda --directory WORKING_DIR`
 This will run the whole pipeline and use the X number of cores you gave to it.
 
 
@@ -43,15 +46,15 @@ Modes
 ------------------------------
 You have two main ways to run the pipeline.
 
-You can either just run `snakemake --use-conda` in the root folder containing your experiment and it will run everything without stopping.
+You can either just run `snakemake --use-conda --directory WORKING_DIR` in the root folder containing your experiment and it will run everything without stopping.
 
 You can also run each step separately. The main advantage of the second way is that you are able to fine tune your parameters based on the results of fastqc, filtering, mapping quality, etc...
 I would suggest using the second approach when you work on a new protocol and the first one when you are confident of your parameters.
 
 There are seven different modes available and to run one specifically you need to call the mode.
 
-Example: To run the `qc` mode: `snakemake --cores 8 qc --use-conda`
-You can also run multiple modes at the same time if you want: `snakemake --cores 8 qc filter --use-conda`
+Example: To run the `qc` mode: `snakemake --cores 8 qc --use-conda --directory WORKING_DIR`
+You can also run multiple modes at the same time if you want: `snakemake --cores 8 qc filter --use-conda --directory WORKING_DIR`
 
 ### Single species:
 * `meta`: Generates all the subsequent references files and STAR index needed to run the pipeline. You can run this alone if you just want to create the meta-data file before running a new set of data.
@@ -61,16 +64,16 @@ You can also run multiple modes at the same time if you want: `snakemake --cores
 * `extract`: Extract the expression data. You'll get a umi and a count expression matrix from your whole experiment.
 
 ### Mixed species
-The next two step are only necessary for mixed experiment. Note that you can't just run `snakemake` for a mixed experiment but you have to run `snakemake extract-species` instead.
+The next two step are only necessary for mixed experiment. Note that you can't just run `snakemake --directory WORKING_DIR --use-conda` for a mixed experiment but you have to run `snakemake extract-species --directory WORKING_DIR` instead.
 * `split_species`: Poduces the species plot and the species specific barcode list for extract-species.
 * `extract_species`: Extract the expression data. You'll get a umi and a count expression matrix from your whole experiment/specie in the summary folder.
 
-If you want all the plots for mixed experiment, you have to call all the modes:  `snakemake --cores 8 qc filter map split_species extract_species --use-conda`
+If you want all the plots for mixed experiment, you have to call all the modes:  `snakemake --cores 8 qc filter map split_species extract_species --use-conda --directory WORKING_DIR`
 
 Barcode whitelist
 ---------------------
-In protocols such as SCRBseq, you know the expected barcodes sequences. This pipeline also does allow the use of known barcodes instread of a number of expected cells.
-In order to use this functionnality you just need to add a `barcodes.csv` file at the root of the experiment folder and run the pipeline as usual.
+In protocols such as SCRBseq, the expected barcodes sequences are known. This pipeline also does allow the use of known barcodes instread of a number of expected cells.
+In order to use this functionnality you just need to add a `barcodes.csv` file at the root of the working dir and run the pipeline as usual.
 
 Advanced options
 -------------------
@@ -78,7 +81,7 @@ If you have some specific adapters that are not present by default in the ones i
 
 Further options
 ---------------------
-* `--cores X` Use this argument to use X amunt of cores available.
+* `--cores N` Use this argument to use X amunt of cores available.
 * `--notemp` Use this to not delete all the temporary files. Without this option, only files between steps are kept. Use this option if you are troobleshooting the pipeline or you want to analyze in between files yourself.
 * `--dryrun` Use this to check out what is going to run if you run your command. This is nice to check for potential missing files.
 
@@ -102,43 +105,26 @@ Folder Structure
 -----------------------
 This is the folder structure you get in the end:
 ```
-/path/to/your/experiment/
+/path/to/your/WORKING_DIR/
 | -- data/
-| -- envs/
-| -- images/
 | -- logs/
 | -- -- cluster/
 | -- plots/
 | -- reports/
-| -- rules/
-| -- scripts/
 | -- summary/
-| -- templates/
-| CHANGELOG.md
-| LICENSE.txt
-| README.md
 | Snakefile
-| environment.yaml
 | samples.csv
 | config.yaml
 | barcodes.csv
+| .snakemake/
 ```
 
 * `data/` Contains all your samples as well as the intermediary files
-* `envs/` Contains envs for rule specific (to be completed in the future)
-* `images/` Contains images for the wiki
 * `logs/` Contains all the logfiles generated by the pipeline
 * `logs/cluster` Contains all the logfiles generated by the cluster
 * `plots/` Contains all the plots generated by the pipeline
 * `reports/` Contains all the reports generated by the pipeline
-* `rules/` Contains all the rules necessary to the pipeline
-* `scripts/` Contains all the scripts necessary to the pipeline
 * `summary/` Contains all the files you might use for downstream analysis (contains barcodes selected per sample per species, final umi/counts expression matrix)
-* `CHANGELOG.md` Changelogs
-* `LICENSE.txt` Licence
-* `README.md` Readme
-* `Snakefile` Main snakemake file tha runs the subrules
-* `environment.yaml` File needed to install the nexessary packages to run the pipeline via miniconda
 * `samples.csv` File containing sample details
 * `config.yaml` File containing pipeline parameters as well as system parameters
-
+* `.snakemake/` Folder that contains all the environements created for the run as well as a lot of other things that I don't know about.
